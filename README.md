@@ -13,7 +13,7 @@ Testing distribution is the process of distributing test builds to designated te
 ## Benefits of Using Testing Distribution
 
 1. **Simplified Binary Distribution:**
-   - **Skip Traditional Stores:** Distribute Android (.apk) and iOS (.ipa) binaries directly to testers, avoiding the need to use Apple's TestFlight or Google Play Internal Testing. Android App Bundles (.aab) are for Google Play submission only and cannot be shared with testers.
+   - **Skip Traditional Stores:** Distribute Android (.apk) and iOS (.ipa) binaries directly to testers, avoiding the need to use Apple's TestFlight or Google Play Internal Testing. Android App Bundles (.aab) can be uploaded for Google Play submission, but they cannot be shared with testers.
 2. **Streamlined Workflow:**
    - **Automated Processes:** Platforms like Appcircle automate the distribution process, saving time and reducing manual effort.
    - **Seamless Integration:** Integrates smoothly with existing DevOps pipelines, enabling efficient build and distribution workflows.
