@@ -8,7 +8,8 @@ Gem::Specification.new do |spec|
   spec.author        = 'appcircleio'
   spec.email         = 'cloud@appcircle.io'
 
-  spec.summary       = "Appcircle Testing Distribution enables the distribution of Android (.apk) and iOS (.ipa) binaries, allowing teams to create test groups and share builds using enterprise authentication methods such as SSO and LDAP."
+  spec.summary       = 'Share iOS and Android builds with testers from your CI/CD pipeline. Mobile beta testing without TestFlight.'
+  spec.description   = 'Share iOS (.ipa) and Android (.apk) builds with testers from your CI/CD pipeline. Mobile beta testing without TestFlight or Google Play Internal Testing, with SSO and LDAP login.'
   spec.homepage      = "https://github.com/appcircleio/fastlane_plugin_appcircle_testing_distribution"
   spec.license       = "MIT"
 
