@@ -2,9 +2,9 @@
 
 [![fastlane Plugin Badge](https://rawcdn.githack.com/fastlane/fastlane/master/fastlane/assets/plugin-badge.svg)](https://rubygems.org/gems/fastlane-plugin-appcircle_testing_distribution)
 
-Appcircle Testing Distribution enables the binary distribution of Android (.apk, .aab) and iOS (.ipa) files, allowing teams to create test groups and share builds using enterprise authentication methods such as SSO and LDAP. Learn more about [Appcircle testing distribution](https://appcircle.io/testing-distribution?utm_source=fastlane&utm_medium=plugin&utm_campaign=testing_distribution)
+Appcircle Testing Distribution enables the distribution of Android (.apk) and iOS (.ipa) binaries, allowing teams to create test groups and share builds using enterprise authentication methods such as SSO and LDAP. Learn more about [Appcircle testing distribution](https://appcircle.io/testing-distribution?utm_source=fastlane&utm_medium=plugin&utm_campaign=testing_distribution)
 
-Appcircle's test distribution extension enables developers to create test groups and share builds with them, utilizing enterprise-grade authentication methods. With the Fastlane plugin, this module will be accessible directly fastlane actions.
+The Appcircle Testing Distribution plugin for fastlane enables developers to create test groups and share builds with them, utilizing enterprise-grade authentication methods, directly from fastlane actions.
 
 ## Exploring Testing Distribution
 
@@ -13,7 +13,7 @@ Testing distribution is the process of distributing test builds to designated te
 ## Benefits of Using Testing Distribution
 
 1. **Simplified Binary Distribution:**
-   - **Skip Traditional Stores:** Share IPA, APK, AAB files directly, avoiding the need to use App Store TestFlight or Google Play Internal Testing.
+   - **Skip Traditional Stores:** Distribute Android (.apk) and iOS (.ipa) binaries directly to testers, avoiding the need to use Apple's TestFlight or Google Play Internal Testing. Android App Bundles (.aab) can be uploaded for Google Play submission, but they cannot be shared with testers.
 2. **Streamlined Workflow:**
    - **Automated Processes:** Platforms like Appcircle automate the distribution process, saving time and reducing manual effort.
    - **Seamless Integration:** Integrates smoothly with existing DevOps pipelines, enabling efficient build and distribution workflows.
@@ -36,7 +36,7 @@ Testing distribution is the process of distributing test builds to designated te
    - **Better Quality Control:** Ensures that end users receive a more stable and polished product.
    - **Customer Satisfaction:** By delivering higher quality software, customer satisfaction and trust in the product increase.
 
-9. **Re-Sign and Auto-Resign:**
+9. **Re-sign and Auto Re-sign:**
    - **Update Without Rebuilding:** Re-sign iOS and Android binaries with updated signing identities, manually or automatically, and keep distributing without a new build.
 
 Overall, using testing distribution in mobile DevOps significantly enhances the efficiency, security, and effectiveness of the software development process, leading to better products and faster delivery times.
@@ -59,9 +59,9 @@ To generate a Personal API Token, follow these steps:
 
 ![Token Generation](<https://cdn.appcircle.io/docs/assets/image%20(164).png>) -->
 
-## Getting Started with the Extension: Usage Guide
+## Getting Started with the Plugin: Usage Guide
 
-To share your builds with testers, you can create testing distribution profiles and assign testing groups to these profiles.
+To share your builds with testers, you can create testing distribution profiles and assign testing groups to these profiles. To automatically share uploaded builds with testers, configure Auto Send in the distribution profile settings.
 
 This project is a [_fastlane_](https://github.com/fastlane/fastlane) plugin. To get started with `fastlane-plugin-appcircle_testing_distribution`, add it to your project by running:
 
@@ -89,15 +89,12 @@ fastlane add_plugin appcircle_testing_distribution
 
 ### Authentication
 
-Provide **either** `personalAPIToken` **or** `personalAccessKey`, not both. If neither is provided, or both are provided at the same time, the plugin fails fast with a descriptive error.
-
-- `personalAPIToken` / `personalAccessKey`: Provide exactly one to authenticate with Appcircle services. Providing both, or neither, fails with a descriptive error.
-
-> **Note:** `subOrganizationName` is currently supported only when authenticating with `personalAPIToken`. When used together with `personalAccessKey`, the sub-organization switch is skipped with a warning.
+Provide exactly one of `personalAPIToken` or `personalAccessKey` to authenticate with Appcircle services. If neither is provided, or both are provided at the same time, the plugin fails fast with a descriptive error.
 
 ### Other parameters
 
-- `subOrganizationName` (optional): Required when the Root Organization's `personalAPIToken` is used, and you want to create the profile under a sub-organization. In this case, provide the name of the sub-organization in this field. If you directly used the sub-organization's `personalAPIToken`, this parameter is not needed.
+- `subOrganizationName` (optional): Required when the Root Organization's `personalAPIToken` or `personalAccessKey` is used, and you want to create the profile under a sub-organization. In this case, provide the exact name of the sub-organization (case-sensitive) in this field. If you directly used the sub-organization's `personalAPIToken` or `personalAccessKey`, this parameter is not needed. If the plugin cannot find the sub-organization, or the token cannot access it, the lane fails. The plugin does not fall back to the root organization.
+  The option also reads the `AC_SUB_ORGANIZATION_NAME` environment variable, which the other Appcircle Fastlane plugins share.
 - `profileName`: Specifies the profile that will be used for uploading the app.
 - `createProfileIfNotExists` (optional): Ensures that a testing distribution profile is automatically created if it does not already exist; if the profile name already exists, the app will be uploaded to that existing profile instead.
 - `profileCreationSettings` (optional): If `createProfileIfNotExists` is `true` and a new profile being created, the profile will be configured with these settings.
@@ -114,6 +111,7 @@ If you run a self-hosted Appcircle installation, point the plugin to your own en
 
 - `authEndpoint` (optional): Authentication endpoint URL. Defaults to `https://auth.appcircle.io`.
 - `apiEndpoint` (optional): API endpoint URL. Defaults to `https://api.appcircle.io`.
+- Set `authEndpoint` and `apiEndpoint` together. If you set only one of them, the lane stops before it sends a request, so a self-hosted token never goes to the Appcircle cloud.
 
 ```ruby
   appcircle_testing_distribution(
